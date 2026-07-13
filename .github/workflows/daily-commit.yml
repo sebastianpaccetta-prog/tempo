@@ -2,9 +2,8 @@ name: Daily Commit
 
 on:
   schedule:
-    # Fires at 2 PM UTC (9 AM EST) every day. With up to 9h delay,
-    # commits land between 9 AM and 6 PM EST, always on the same UTC day.
-    - cron: '0 14 * * *'
+    # Fires every day at 6 PM EST (11 PM UTC)
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,15 +14,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Random delay (0-9 hours, skipped on manual trigger)
-        if: github.event_name == 'schedule'
-        run: |
-          # 32400 seconds = 9 hours. Commits land between 14:00-23:00 UTC
-          # which is 9 AM - 6 PM EST. Always same UTC day.
-          DELAY=$((RANDOM * RANDOM % 32400))
-          echo "Sleeping for $DELAY seconds (~$((DELAY / 3600))h $((DELAY % 3600 / 60))m)"
-          sleep $DELAY
-
       - name: Checkout repo
         uses: actions/checkout@v4
 
